@@ -9,10 +9,11 @@ Grocery Bud is a sleek, efficient, and user-friendly web application designed to
 - **Add Items**: Quickly add new grocery items to your list.
 - **Edit Items**: Modify existing list entries with a single click.
 - **Toggle Status**: Mark items as completed or pending using interactive checkboxes.
-- **Delete Items**: Remove unwanted items with instant feedback.
-- **Persistent Storage**: Utilizes the browser's `localStorage` to ensure your data stays safe, even after a page refresh.
-- **Responsive Design**: Optimized for both desktop and mobile viewing.
-- **Modern Aesthetics**: Interactive UI with smooth transitions and Font Awesome icons.
+- **Delete & Clear**: Remove individual items or clear the entire list at once.
+- **Custom Notifications**: Real-time feedback via a custom alert system (no browser alerts).
+- **Empty State**: Friendly message when the list is empty.
+- **Persistent Storage**: Utilizes the browser's `localStorage` to ensure your data stays safe.
+- **Responsive Design**: Optimized for both desktop and mobile viewing with modern UI touches.
 
 ## 🛠️ Technology Stack
 

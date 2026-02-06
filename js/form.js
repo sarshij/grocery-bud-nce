@@ -1,4 +1,5 @@
-import { addItem, updateItemName } from "./app.js";
+import { addItem, updateItemName, showAlert } from "./app.js";
+
 
 // Create Form Element
 export function createForm(editId, itemToEdit) {
@@ -26,9 +27,10 @@ export function createForm(editId, itemToEdit) {
     const value = input.value.trim();
 
     if (!value) {
-      alert("please provide value", "error");
+      showAlert("please provide value", "danger");
       return;
     }
+
 
     // added conditions
     if (editId) {

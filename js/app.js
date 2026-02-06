@@ -17,20 +17,43 @@ function setLocalStorage(itemsArray) {
 let items = getLocalStorage();
 let editId = null;
 
+// Alert State
+let alertConfig = { show: false, msg: "", type: "" };
+
+function displayAlert(show = false, msg = "", type = "") {
+  alertConfig = { show, msg, type };
+  render();
+  if (show) {
+    setTimeout(() => {
+      displayAlert(false, "", "");
+    }, 3000);
+  }
+}
+
+
 // Render App
 function render() {
   const app = document.getElementById("app");
   app.innerHTML = "";
 
+  // Create Alert Element
+  if (alertConfig.show) {
+    const alert = document.createElement("p");
+    alert.classList.add("alert", `alert-${alertConfig.type}`);
+    alert.textContent = alertConfig.msg;
+    app.appendChild(alert);
+  }
+
   const formElement = createForm(
     editId,
     editId ? items.find((item) => item.id === editId) : null
-  ); // edited line
+  );
   const itemsElement = createItems(items);
 
   app.appendChild(formElement);
   app.appendChild(itemsElement);
 }
+
 
 // Initialize App
 render();
@@ -46,8 +69,9 @@ export function updateItemName(newName) {
   editId = null;
   setLocalStorage(items);
   render();
-  setTimeout(() => alert("Item Updated Successfully!"), 0);
+  displayAlert(true, "item value changed", "success");
 }
+
 
 // Set Edit ID Function
 export function setEditId(itemId) {
@@ -78,8 +102,16 @@ export function removeItem(itemId) {
   items = items.filter((item) => item.id !== itemId);
   setLocalStorage(items);
   render();
-  setTimeout(() => alert("Item Deleted Successfully!"), 10);
+  displayAlert(true, "item removed", "danger");
 }
+
+export function clearItems() {
+  items = [];
+  setLocalStorage(items);
+  render();
+  displayAlert(true, "empty list", "danger");
+}
+
 
 // Generate unique ID
 function generateId() {
@@ -96,5 +128,10 @@ export function addItem(itemName) {
   items = [...items, newItem];
   setLocalStorage(items);
   render();
-  setTimeout(() => alert("Item Added Successfully!"), 10);
+  displayAlert(true, "item added to the list", "success");
 }
+
+export function showAlert(msg, type) {
+  displayAlert(true, msg, type);
+}
+
