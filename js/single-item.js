@@ -1,10 +1,6 @@
-import { editCompleted, removeItem } from "./app.js";
+import { editCompleted, removeItem, setEditId } from "./app.js";
 
-/**
- * Creates a single item element for the grocery list.
- * @param {Object} item - The item data containing id, name, and completed status.
- * @returns {HTMLElement} The created item element.
- */
+// Create SingleItem Element
 export function createSingleItem(item) {
   const div = document.createElement("div");
   div.className = "single-item";
@@ -22,13 +18,16 @@ export function createSingleItem(item) {
     </button>
   `;
 
-  // Add event listener for checkbox to toggle completion status
+  // Add event listener for checkbox
   const checkbox = div.querySelector('input[type="checkbox"]');
   checkbox.addEventListener("change", () => editCompleted(item.id));
 
-  // Add event listener for remove button to delete the item
   const removeBtn = div.querySelector(".remove-btn");
   removeBtn.addEventListener("click", () => removeItem(item.id));
+
+  // Add event listener for edit button
+  const editBtn = div.querySelector(".edit-btn");
+  editBtn.addEventListener("click", () => setEditId(item.id));
 
   return div;
 }
