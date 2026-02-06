@@ -1,5 +1,7 @@
 # Grocery Bud 🛒
 
+![Grocery Bud Preview](./grocery_preview.png)
+
 Grocery Bud is a sleek, efficient, and user-friendly web application designed to help you manage your grocery lists with ease. Built with a focus on clean code and modularity, it provides a seamless CRUD (Create, Read, Update, Delete) experience directly in your browser.
 
 ## 🌟 Key Features
@@ -42,10 +44,12 @@ grocery-bud/
 ## 🚀 How to Run Locally
 
 1. **Clone the repository**:
+
    ```bash
    git clone https://gitlab.com/sarshijkarn/grocery-bud-nce.git
 
    ```
+
 2. **Navigate to the project directory**:
    ```bash
    cd grocery-bud
