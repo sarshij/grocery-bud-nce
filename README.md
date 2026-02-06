@@ -67,4 +67,4 @@ grocery-bud/
 
 ---
 
-### Built with ❤️ by [SARSHIJ KARN](https://github.com/SarshijKarn)
+### Built with ❤️ by [SARSHIJ KARN](https://sarshijkarn.com.np/)
