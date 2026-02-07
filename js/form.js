@@ -1,11 +1,9 @@
-import { addItem, updateItemName, showAlert } from "./app.js";
-
+import { addItem, updateItemName } from "./app.js"; // edited
 
 // Create Form Element
 export function createForm(editId, itemToEdit) {
   const form = document.createElement("form");
 
-  // added value and dynamic button name
   form.innerHTML = `
     <h2>grocery bud</h2>
     <div class="form-control">
@@ -13,10 +11,15 @@ export function createForm(editId, itemToEdit) {
         type="text"
         class="form-input"
         placeholder="e.g. eggs"
-        value="${itemToEdit ? itemToEdit.name : ""}"
+        value="${itemToEdit ? itemToEdit.name : ''}"
+      />
+      <input
+        type="date"
+        class="form-date"
+        value="${itemToEdit && itemToEdit.dueDate ? itemToEdit.dueDate : ''}"
       />
       <button type="submit" class="btn">
-        ${editId ? "edit item" : "add item"}
+        ${editId ? 'update item' : 'add item'}
       </button>
     </div>
   `;
@@ -24,22 +27,21 @@ export function createForm(editId, itemToEdit) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const input = form.querySelector(".form-input");
+    const dateInput = form.querySelector(".form-date");
     const value = input.value.trim();
+    const dueDate = dateInput.value;
 
     if (!value) {
-      showAlert("please provide value", "danger");
+      alert("Please provide value");
       return;
     }
-
-
-    // added conditions
-    if (editId) {
-      updateItemName(value);
-    } else {
-      addItem(value);
+if (editId) {
+      updateItemName(value, dueDate);
+    } else {    
+    addItem(value, dueDate);
     }
-
     input.value = "";
+    dateInput.value = "";
   });
 
   return form;
