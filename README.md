@@ -10,7 +10,7 @@
 
 ## 📸 Preview
 
-![Grocery Bud Preview](./preview_grocery.png)
+![Grocery Bud Preview](preview_grocery.png)
 
 _Experience the vibrant, glassmorphic interface designed for clarity and style._
 
@@ -55,4 +55,4 @@ Explore the source code on [GitLab](https://gitlab.com/sarshijkarn/grocery-bud-n
 
 ### Credits
 
-Built with ❤️ by **SARSHIJ KARN**
+Built with ❤️ by **[SARSHIJ KARN](https://sarshijkarn.com.np)**
