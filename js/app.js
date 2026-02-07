@@ -26,7 +26,7 @@ function render() {
     editId,
     editId ? items.find((item) => item.id === editId) : null,
   );
-  const itemsElement = createItems(items);
+  const itemsElement = createItems(items, clearItems);
   app.appendChild(formElement);
   app.appendChild(itemsElement);
 }
@@ -70,6 +70,17 @@ export function removeItem(itemId) {
   render();
   setTimeout(() => alert("Item Deleted Successfully!"), 0);
 }
+
+// Clear Items Function
+export function clearItems() {
+  if (items.length > 0) {
+    items = [];
+    setLocalStorage(items);
+    render();
+    setTimeout(() => alert("All Items Cleared!"), 0);
+  }
+}
+
 // Update Item Name Function
 export function updateItemName(newName, newDueDate = null) {
   items = items.map((item) => {
